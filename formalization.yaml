@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalized Disproof of Erdős Problem 624 in Lean 4"
+  description: >-
+    Machine-checked Lean 4 (v4.36.0) + Mathlib formalization disproving Erdős
+    Problem 624. The compared theorem Erdos624Challenge.erdos_624 asserts the
+    exact negation of FormalConjectures.Erdos624.erdos_624
+    (FormalConjectures/ErdosProblems/624.lean). In Erdos624/, this negation is
+    proved by formalizing the November 2026 two-stage finite-field ratio-hashing
+    and repair method of Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam
+    Kruer ("A constant-gap bound for the Erdős–Hajnal set-mapping problem"),
+    sharpened on the dyadic subsequence n = 2^(8*k) over
+    Ground k = GF(2^(4k)) × GF(2^(4k)) via purely finite-dimensional ZMod 2
+    linear algebra and pure-ℕ union and Bernoulli bounds to establish
+    H(2^(8*k)) ≤ 8*k + 31 for all k ≥ 30, refuting H(n) - log₂(n) → ∞.
+    This repository is an independent, streamlined source-based Lean 4 (v4.36.0)
+    Palomar-packaged formalization (the authors' repository
+    Ghuffy1/erdos624-jsp-submission and Jensen Kohlmeyer's Conjectures.io
+    submission already contain Lean 4 formalizations) and makes no claim of
+    mathematical originality.
+  authors:
+    - "Ying Chen"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ying Chen"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05D40", "15A03", "68V20"]
+
+sources:
+  - title: "A constant-gap bound for the Erdős–Hajnal set-mapping problem"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    id: "https://github.com/Ghuffy1/erdos624-jsp-submission"
+    type: "paper"
+    location: "Manuscript paper/erdos-624-constant-gap.pdf (12 November 2026) in Ghuffy1/erdos624-jsp-submission"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary mathematical source formalized by this repository. Note that
+      Ghuffy1/erdos624-jsp-submission also includes the authors' own Lean 4
+      (v4.35.0-rc2) formalization (recorded under related_formalizations).
+      Erdos624/ independently formalizes the two-stage finite-field ratio-hashing
+      and repair method on GF(2^(4k)) × GF(2^(4k)) with streamlined parameters
+      establishing H(2^(8k)) ≤ 8k + 31 for all k ≥ 30.
+  - title: "On a combinatorial problem"
+    authors:
+      - "Paul Erdős"
+      - "András Hajnal"
+    id: "https://www.erdosproblems.com/624"
+    type: "paper"
+    location: "Matematikai Lapok 19 (1968), 345-348; Erdős Problems #624"
+    relationship: "background"
+    note: >-
+      Original paper posing Erdős Problem 624 asking whether H(n) - log₂ n → ∞.
+
+related_formalizations:
+  - id: "https://github.com/Ghuffy1/erdos624-jsp-submission"
+    relationship: "independent"
+    note: >-
+      The authors' repository includes a complete Lean 4 (v4.35.0-rc2)
+      formalization (JSP-000505 submission) proving H_0(2^(100k)) ≤ 100k + 1217
+      for k ≥ 2000 as well as the general-n bounds H_0(n) ≤ log₂ n + 1317 and
+      H(n) ≤ log₂ n + 1318 for all sufficiently large n. This repository
+      provides an independent, streamlined Lean 4 (v4.36.0) Palomar-packaged
+      formalization directly proving ¬(H(n) - log₂ n → ∞) via H(2^(8k)) ≤ 8k + 31
+      for k ≥ 30 using pure-ℕ counting without measure theory.
+  - id: "https://conjectures.io/results/6f349986-c876-4902-8b27-52f19652d5cb"
+    relationship: "independent"
+    note: >-
+      Certified Conjectures.io Lean 4 disproof of Erdős Problem 624 by Jensen
+      Kohlmeyer (handle JenW1N; submitted 12 November 2026, Lean-verified
+      16 November 2026, certified 19 November 2026).
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
+    note: >-
+      The definitions ExistsEventuallySurjective and H and the negated target
+      statement of Erdos624Challenge.erdos_624 in Challenge.lean and
+      Solution.lean are adapted verbatim from
+      FormalConjectures/ErdosProblems/624.lean (Apache-2.0).
+
+status:
+  scope: >-
+    Complete, standalone formalization without sorry, native_decide, or custom
+    axioms of the disproof of Erdős Problem 624 (Erdos624Challenge.erdos_624).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos624Challenge.erdos_624"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-3.1-pro"]
+      framework: "Antigravity + Lean 4.36.0 + Mathlib"
+      tool_setup: >-
+        Lean 4.36.0 + Mathlib formalization and Palomar packaging under author
+        direction, verified with lake --wfail build, leanchecker, con-ron,
+        AxiomAudit.lean, and kernel Challenge/Solution declaration comparison.
+      cost:
+        wall_time: "single session"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon macOS workstation"
+      prompting_notes: >-
+        Modular pure-ℕ counting and ZMod 2 linear algebra formalization of the
+        Howe–Huffman–Kohlmeyer–Kruer ratio-hashing and repair method aligned
+        verbatim with FormalConjectures/ErdosProblems/624.lean.
+  spend_usd: "subscription-based"
+  notes: >-
+    Challenge.lean holds the deliberate sorry placeholder for Palomar's comparator.
+    All proof modules (Erdos624/, Solution.lean, and AxiomAudit.lean) were
+    verified against Lean 4's kernel, leanchecker, and con-ron without sorry or
+    Lean.ofReduceBool.
+
+fidelity:
+  divergences: >-
+    At the statement level, Erdos624Challenge.erdos_624 matches the negation of
+    FormalConjectures.Erdos624.erdos_624 verbatim, using the unrestricted
+    Finset (Fin n) → Fin n convention (denoted H_0 in Howe et al.) rather than
+    the 1968 proper-input f(A) ∈ X \ A convention that Howe et al. also prove.
+    At the proof and quantitative level, whereas Howe–Huffman–Kohlmeyer–Kruer
+    prove H_0(2^(100k)) ≤ 100k + 1217 for k ≥ 2000 and extend to
+    H_0(n) ≤ log₂ n + 1317 and H(n) ≤ log₂ n + 1318 for all sufficiently large n,
+    Erdos624/ sharpens the dyadic subsequence parameters over
+    GaloisField 2 (4 * k) × GaloisField 2 (4 * k) (prefix size 8, tail size
+    8k + 17, bad-slope threshold 9k, repair bound 81k^2, slack 5) using purely
+    finite-dimensional ZMod 2 linear algebra and pure-ℕ counting and Bernoulli
+    inequalities (avoiding measure theory), proving H(2^(8k)) ≤ 8k + 31 for all
+    k ≥ 30 along n = 2^(8k) — directly refuting H(n) - log₂ n → ∞ without
+    formalizing the general-n or proper-input extension.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Ying Chen"
+  notes: >-
+    ExistsEventuallySurjective and H in Challenge.lean match
+    google-deepmind/formal-conjectures verbatim; Erdos624Challenge.erdos_624
+    in Challenge.lean and Solution.lean have alpha-identical kernel Expr;
+    AxiomAudit.lean, leanchecker, and con-ron (--verified) confirm dependence
+    exclusively on [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos624Challenge"
+  statements:
+    - source: "Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer (12 November 2026), A constant-gap bound for the Erdős–Hajnal set-mapping problem (disproof of Erdős Problem 624)"
+      lean: "Erdos624Challenge.erdos_624"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact negation of FormalConjectures.Erdos624.erdos_624, proved via
+        Erdos624.exists_base_coloring, Erdos624.existsEventuallySurjective_pow_two,
+        and Erdos624.H_pow_two_le (H(2^(8k)) ≤ 8k + 31 for all k ≥ 30).
+
+acknowledgements: >-
+  Built atop Mathlib4 by the mathlib Community, aligned with Google DeepMind's
+  formal-conjectures, and formalizing the November 2026 disproof of Erdős
+  Problem 624 ("A constant-gap bound for the Erdős–Hajnal set-mapping problem")
+  by Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer.

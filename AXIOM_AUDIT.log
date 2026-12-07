@@ -1,0 +1,5 @@
+'Erdos624.exists_base_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos624.existsEventuallySurjective_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos624.H_pow_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos624.not_erdos_624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos624Challenge.erdos_624' depends on axioms: [propext, Classical.choice, Quot.sound]
