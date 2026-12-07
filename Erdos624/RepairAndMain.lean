@@ -97,7 +97,6 @@ private theorem repair_binomial_bound {k : ℕ} (hk : 30 ≤ k) :
         120 * (81 * k ^ 2 * (74 * k ^ 2)) :=
       Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hE)
     have hpow : 120 * (81 * k ^ 2 * (74 * k ^ 2)) ≤ (8 * k) ^ 5 := by
-      have hk4 : 0 ≤ k ^ 4 := Nat.zero_le _
       have h1 : 120 * (81 * k ^ 2 * (74 * k ^ 2)) = 719280 * k ^ 4 := by ring
       have h2 : (8 * k) ^ 5 = 32768 * k * k ^ 4 := by ring
       rw [h1, h2]

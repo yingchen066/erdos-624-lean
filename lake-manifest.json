@@ -91,6 +91,6 @@
    "inputRev": "v4.36.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "lhdExtremalGraphs",
+ "name": "erdos624",
  "lakeDir": ".lake",
  "fixedToolchain": false}

@@ -1,6 +1,6 @@
 # Formalized Disproof of Erdős Problem 624 in Lean 4
 
-Machine-checked Lean 4 (`v4.36.0` + Mathlib4) formalization of a negative answer to **Erdős Problem 624**, matching `FormalConjectures/ErdosProblems/624.lean` verbatim with `0 sorry`, `0` custom axioms, and `0 native_decide`.
+Machine-checked Lean 4 (`v4.36.0` + Mathlib4 `fc4f59e5`) formalization of a negative answer to **Erdős Problem 624**, matching `FormalConjectures/ErdosProblems/624.lean` verbatim with `0 sorry` in proof modules, `0` custom axioms, and `0 native_decide`.
 
 ## Target Statement
 
@@ -33,7 +33,7 @@ We prove that for every $k \ge 30$, $H(2^{8k}) \le 8k + 31$, so $H(2^{8k}) - \lo
 
 ## Attribution & Context
 
-- **Primary proof formalized**: Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer (JenW1N, November 2026), disproof of Erdős Problem 624 establishing $H(2^{8k}) \le 8k + O(1)$ via two-stage finite-field ratio hashing and random repair. This repository is a source-based Lean 4 formalization and makes no claim of mathematical originality.
+- **Primary proof formalized**: Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer, *A constant-gap bound for the Erdős–Hajnal set-mapping problem* (12 November 2026, [`Ghuffy1/erdos624-jsp-submission`](https://github.com/Ghuffy1/erdos624-jsp-submission)), disproving Erdős Problem 624 via two-stage finite-field ratio hashing and random repair. Note that the authors' repository (`v4.35.0-rc2`) and Jensen Kohlmeyer's (`JenW1N`) [Conjectures.io submission](https://conjectures.io/results/6f349986-c876-4902-8b27-52f19652d5cb) already include Lean 4 formalizations; this repository is an independent, streamlined source-based Lean 4 (`v4.36.0`) Palomar-packaged formalization proving $H(2^{8k}) \le 8k + 31$ for $k \ge 30$ via pure-`ℕ` counting without measure theory, and makes no claim of mathematical originality.
 - **Problem statement**: P. Erdős and A. Hajnal, *On a combinatorial problem*, Mat. Lapok 19 (1968), 345–348; [Erdős Problems #624](https://www.erdosproblems.com/624).
 
 ## Build & Verification

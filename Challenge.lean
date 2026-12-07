@@ -21,8 +21,8 @@ matching `FormalConjectures/ErdosProblems/624.lean` from
 *References:*
 - [erdosproblems.com/624](https://www.erdosproblems.com/624)
 - P. Erdős and A. Hajnal, *On a combinatorial problem*, Mat. Lapok 19 (1968), 345–348
-- Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer (November 2026),
-  disproof of Erdős Problem 624 ($H(2^{8k}) \le 8k + O(1)$)
+- Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer,
+  *A constant-gap bound for the Erdős–Hajnal set-mapping problem* (12 November 2026)
 -/
 
 @[expose] public section
@@ -54,8 +54,7 @@ noncomputable def H (n : ℕ) : ℕ :=
 
 /--
 Disproof of Erdős Problem 624: it is NOT the case that $H(n) - \log_2 n \to \infty$ as
-$n \to \infty$. Specifically, for all $k \ge 30$, $H(2^{8k}) \le 8k + 31$, so
-$H(2^{8k}) - \log_2(2^{8k}) \le 31$ along an unbounded subsequence.
+$n \to \infty$.
 -/
 theorem erdos_624 :
     ¬ Filter.atTop.Tendsto (fun n : ℕ => (H n : ℝ) - Real.logb 2 (n : ℝ)) Filter.atTop := by

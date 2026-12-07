@@ -452,8 +452,6 @@ theorem card_linearMap_finrank_range_le {W V : Type*}
     have hSubR : Nat.card SubR ≤ 4 * 2 ^ (r * (N - r)) :=
       card_submodules_finrank_eq_le hr
     have hexp : r * (N - r) + D * r + (N - r) * (D - r) = D * N := by
-      have h1 : (r : ℤ) ≤ (N : ℤ) := Nat.cast_le.mpr hr
-      have h2 : (r : ℤ) ≤ (D : ℤ) := Nat.cast_le.mpr hDr
       have hz : ((r * (N - r) + D * r + (N - r) * (D - r) : ℕ) : ℤ) = ((D * N : ℕ) : ℤ) := by
         simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hr, Nat.cast_sub hDr]
         ring

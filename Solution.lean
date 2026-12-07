@@ -48,8 +48,7 @@ noncomputable def H (n : ℕ) : ℕ :=
 
 /--
 Disproof of Erdős Problem 624: it is NOT the case that $H(n) - \log_2 n \to \infty$ as
-$n \to \infty$. Specifically, for all $k \ge 30$, $H(2^{8k}) \le 8k + 31$, so
-$H(2^{8k}) - \log_2(2^{8k}) \le 31$ along an unbounded subsequence.
+$n \to \infty$.
 -/
 theorem erdos_624 :
     ¬ Filter.atTop.Tendsto (fun n : ℕ => (H n : ℝ) - Real.logb 2 (n : ℝ)) Filter.atTop :=
