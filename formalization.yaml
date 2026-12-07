@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalized Disproof of Erdős Problem 624 in Lean 4"
+  description: >-
+    Machine-checked Lean 4 (v4.36.0) + Mathlib formalization disproving Erdős
+    Problem 624 (FormalConjectures/ErdosProblems/624.lean). Formalizes the
+    November 2026 disproof of Will Howe, Grant Huffman, Jensen Kohlmeyer, and
+    Liam Kruer (JenW1N), proving H(2^(8*k)) ≤ 8*k + 31 for all k ≥ 30 and hence
+    refuting H(n) - log₂(n) → ∞. Working over Ground k = GF(2^(4k)) × GF(2^(4k))
+    via purely finite-dimensional ZMod 2 linear algebra and pure-ℕ union bounds,
+    a two-stage ratio hash on odd and even strict subsets leaves at most 81*k^2
+    missing colors on every (8*k + 26)-subset, and a third-stage repair coloring
+    analyzed via a pure-ℕ Bernoulli bound covers all colors on every
+    (8*k + 31)-subset. This repository is a source-based formalization and makes
+    no claim of mathematical originality.
+  authors:
+    - "Ying Chen"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ying Chen"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05D40", "15A03", "68V20"]
+
+sources:
+  - title: "Disproof of Erdős Problem 624 via Two-Stage Finite-Field Ratio Hashing and Repair"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    id: "https://www.erdosproblems.com/624"
+    type: "preprint"
+    location: "Erdős Problems #624 solution (JenW1N, November 2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary mathematical source formalized by this repository. Implements the
+      two-stage ZMod 2 ratio-hashing base coloring plus repair coloring on
+      GF(2^(4k)) × GF(2^(4k)) establishing H(2^(8k)) ≤ 8k + 31 for k ≥ 30.
+  - title: "On a combinatorial problem"
+    authors:
+      - "Paul Erdős"
+      - "András Hajnal"
+    id: "Mat. Lapok 19 (1968), 345-348"
+    type: "paper"
+    location: "Matematikai Lapok 19 (1968), 345-348; Erdős Problems #624"
+    relationship: "background"
+    note: >-
+      Original paper posing Erdős Problem 624 asking whether H(n) - log₂ n → ∞.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
+    note: >-
+      The definitions ExistsEventuallySurjective and H and the negated target
+      statement of Erdos624Challenge.erdos_624 in Challenge.lean and
+      Solution.lean are adapted verbatim from
+      FormalConjectures/ErdosProblems/624.lean (Apache-2.0).
+
+status:
+  scope: >-
+    Complete, standalone formalization without sorry, native_decide, or custom
+    axioms of the disproof of Erdős Problem 624 (Erdos624Challenge.erdos_624).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos624Challenge.erdos_624"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-3.1-pro"]
+      framework: "Antigravity + Lean 4.36.0 + Mathlib"
+      tool_setup: >-
+        Lean 4.36.0 + Mathlib formalization and Palomar packaging under author
+        direction, verified with lake --wfail build, AxiomAudit.lean, and kernel
+        Challenge/Solution declaration comparison.
+      cost:
+        wall_time: "single session"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon macOS workstation"
+      prompting_notes: >-
+        Modular pure-ℕ counting and ZMod 2 linear algebra formalization of the
+        Howe–Huffman–Kohlmeyer–Kruer disproof aligned verbatim with
+        FormalConjectures/ErdosProblems/624.lean.
+  spend_usd: "subscription-based"
+  notes: >-
+    All definitions, theorem statements, and proof steps across Erdos624/,
+    Challenge.lean, Solution.lean, and AxiomAudit.lean were verified against
+    Lean 4's kernel without sorry or Lean.ofReduceBool.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Ying Chen"
+  notes: >-
+    ExistsEventuallySurjective and H in Challenge.lean match
+    google-deepmind/formal-conjectures verbatim; Erdos624Challenge.erdos_624
+    in Challenge.lean and Solution.lean have alpha-identical kernel Expr;
+    AxiomAudit.lean confirms dependence exclusively on
+    [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos624Challenge"
+  statements:
+    - source: "Howe, Huffman, Kohlmeyer, and Kruer (Nov 2026), Main Theorem (disproof of Erdős Problem 624)"
+      lean: "Erdos624Challenge.erdos_624"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact negation of FormalConjectures.Erdos624.erdos_624, proved via
+        Erdos624.exists_base_coloring, Erdos624.existsEventuallySurjective_pow_two,
+        and Erdos624.H_pow_two_le (H(2^(8k)) ≤ 8k + 31 for all k ≥ 30).
+
+acknowledgements: >-
+  Built atop Mathlib4 by the mathlib Community, aligned with Google DeepMind's
+  formal-conjectures, and formalizing the November 2026 disproof of Erdős
+  Problem 624 by Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer.
